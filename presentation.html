@@ -144,44 +144,47 @@ button{cursor:pointer}
 .due-pill{display:inline-flex;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:600;background:var(--hi-soft);color:var(--hi);white-space:nowrap}
 @media (max-width:760px){.mo-r{grid-template-columns:34px minmax(0,1fr)}.mo-r .who,.mo-r .due{grid-column:2}}
 .ag-tag{display:inline-flex;border-radius:999px;padding:0 8px;font-size:11.5px;font-weight:600;background:var(--brand-soft);color:var(--brand);margin-inline-start:6px}
-/* roadmap — one connected road: launch point → quarters → final target */
+/* roadmap — organized board: a connected road on top, equal quarter columns, one row per kind of milestone */
 .rm-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 .rm-legend span{display:inline-flex;align-items:center;gap:6px}
 .rm-mk{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:5px;font-size:10px;font-weight:700;flex:none}
 .mk-start{background:var(--brand-soft);color:var(--brand)} .mk-end{background:var(--done-soft);color:var(--done)}
 .mk-out{background:var(--hi-soft);color:var(--hi)} .mk-star{background:var(--brand);color:var(--brand-ink)} .mk-late{background:var(--late-soft);color:var(--late)}
-.road{position:relative;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:auto 64px auto;column-gap:6px}
-.rd-st{display:contents}
-.rd-line{grid-row:2;grid-column:1/-1;align-self:center;height:14px;border-radius:7px;background:linear-gradient(270deg,var(--late) 0,var(--late) calc(100%/var(--n)*.6),var(--brand-2) calc(100%/var(--n)*1.2),var(--brand) 100%);position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
-.rd-line::after{content:"";position:absolute;inset:6px 8px auto;height:2px;background:repeating-linear-gradient(270deg,rgba(255,255,255,.9) 0 14px,transparent 14px 28px)}
-.rd-node{grid-row:2;align-self:center;justify-self:center;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:4px solid var(--brand);font:700 11px var(--f-display);color:var(--brand);box-shadow:var(--shadow)}
-.rd-node.start{border-color:var(--late);color:var(--late)}
-.rd-node.now{background:var(--brand);color:var(--brand-ink);box-shadow:0 0 0 6px var(--brand-soft)}
-.rd-node.goal{width:52px;height:52px;background:var(--brand);color:var(--brand-ink);font-size:20px;box-shadow:0 0 0 7px var(--brand-soft)}
-.rd-card{position:relative;padding:10px 12px;display:grid;gap:5px;align-content:start;min-width:0}
-.rd-card.up{grid-row:1;align-self:end;margin-bottom:12px}
-.rd-card.down{grid-row:3;align-self:start;margin-top:12px}
-.rd-card::after{content:"";position:absolute;inset-inline-start:calc(50% - 1px);width:2px;height:12px;background:var(--glass-line)}
-.rd-card.up::after{top:100%} .rd-card.down::after{bottom:100%}
-.rd-card.start{border-top:3px solid var(--late)} .rd-card.goal{border-top:3px solid var(--brand)}
-.rd-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
-.rd-h b{font-family:var(--f-display);font-size:14px}
-.rd-h small{color:var(--muted);font-size:11px;white-space:nowrap}
-.rd-card.now .rd-h small{color:var(--brand);font-weight:700}
-.rd-ev{display:grid;grid-template-columns:16px minmax(0,1fr);gap:6px;align-items:start;font-size:12px;line-height:1.4;cursor:pointer;border-radius:6px;padding:1px 2px}
-.rd-ev:hover{background:var(--brand-soft)}
-.rd-ev span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.rd-ev.big{font-weight:700;font-size:13px}
-.rd-empty{color:var(--muted);font-size:12px}
-@media (max-width:899px){
- .road{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:none;row-gap:14px}
- .rd-line{grid-row:1/span var(--n);grid-column:1;justify-self:center;align-self:stretch;width:10px;height:auto;background:linear-gradient(180deg,var(--late) 0,var(--late) 8%,var(--brand-2) 16%,var(--brand) 100%)}
- .rd-line::after{display:none}
- .rd-st{display:contents}
- .rd-node{grid-column:1 !important;grid-row:var(--r) !important;align-self:start;margin-top:6px}
- .rd-card,.rd-card.up,.rd-card.down{grid-column:2 !important;grid-row:var(--r) !important;margin:0}
- .rd-card::after{inset-inline-start:-14px;top:24px;bottom:auto;width:14px;height:2px}
-}
+.rm-board{overflow-x:auto;padding:0;border-radius:16px}
+.rm-tbl{display:grid;grid-template-columns:118px repeat(var(--n),minmax(112px,1fr));min-width:calc(118px + var(--n) * 112px)}
+.rm-c{padding:10px 8px;border-top:1px solid var(--line);min-width:0;display:grid;gap:6px;align-content:start}
+.rm-c.now{background:color-mix(in srgb,var(--brand-soft) 70%,transparent)}
+.rm-c.start{background:color-mix(in srgb,var(--late-soft) 60%,transparent)}
+.rm-c.goal{background:color-mix(in srgb,var(--brand-soft) 45%,transparent)}
+.rm-lab{position:sticky;inset-inline-start:0;z-index:2;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12.5px;font-weight:600;display:flex;align-items:flex-start;gap:6px;border-inline-end:1px solid var(--line)}
+.rm-hd{border-top:0;text-align:center;gap:2px;padding-top:14px}
+.rm-hd b{font-family:var(--f-display);font-size:15px}
+.rm-hd small{color:var(--muted);font-size:11px}
+.rm-hd.now small,.rm-hd.goal small{color:var(--brand);font-weight:700}
+.rm-hd.start small{color:var(--late);font-weight:700}
+.rm-road{border-top:0;position:relative;height:46px;padding:0;place-items:center}
+.rm-road::before{content:"";position:absolute;top:50%;height:8px;margin-top:-4px;inset-inline:0;background:var(--brand-2)}
+.rm-road.first::before{inset-inline-start:50%;border-radius:4px 0 0 4px;background:var(--late)}
+.rm-road.second::before{background:linear-gradient(270deg,var(--late),var(--brand))}
+.rm-road.last::before{inset-inline-end:50%}
+.rm-road.past-now::before{background:var(--brand)}
+.rm-dot{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--brand-2)}
+.rm-road.first .rm-dot{border-color:var(--late)}
+.rm-road.now .rm-dot{width:28px;height:28px;background:var(--brand);border-color:var(--brand);box-shadow:0 0 0 6px var(--brand-soft)}
+.rm-road.goal .rm-dot{width:34px;height:34px;border:0;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:17px;box-shadow:0 0 0 6px var(--brand-soft)}
+.rm-it{display:grid;grid-template-columns:16px minmax(0,1fr);gap:5px;align-items:start;font-size:11.5px;line-height:1.4;cursor:pointer;border-radius:6px;padding:2px}
+.rm-it:hover{background:var(--brand-soft)}
+.rm-it span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rm-it.big{font-weight:700;font-size:12.5px}
+.rm-none{color:var(--muted);font-size:12px;text-align:center}
+.rm-late-h{font-size:12px;font-weight:700;color:var(--late)}
+.rm-note{font-size:12.5px;color:var(--muted)}
+.rm-road.cont::after{content:"◀";position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);color:var(--brand);font-size:14px;line-height:1}
+.rm-road.none::before{display:none}
+.rm-road.none .rm-dot{border-color:var(--line)}
+.rm-yr-sum{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:600px){.rm-tbl{grid-template-columns:74px repeat(var(--n),minmax(128px,1fr));min-width:calc(74px + var(--n) * 128px)}.rm-lab{font-size:11.5px}}
+.rm-yr-sum span{border:1px solid var(--glass-line);background:var(--glass);border-radius:999px;padding:2px 12px;font-size:12.5px}
 /* kpis */
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -424,6 +427,59 @@ $("mClose").addEventListener("click", hideModal);
 $("modal").addEventListener("click", e => { if (e.target === $("modal")) hideModal(); });
 
 /* ---------- slides ---------- */
+/* ---------- خرائط الطريق السنوية ---------- */
+function rmCtx(){ const cq = nowIdx < 0 ? 0 : nowIdx; const open = items.filter(i => i.status !== "تمت");
+  const target = items.find(i => i.n === DATA.roadmapTarget);
+  const reset = open.filter(i => i.status === "متأخرة" || Q.indexOf(i.to) < cq);
+  const isReset = i => reset.includes(i);
+  const outs = (DATA.meeting && DATA.meeting.outputs) || [];
+  const lanes = [
+    {k: "end", t: "✓", l: "تكتمل", f: q => { const L = []; if (target && target.to === q && target.status !== "تمت") L.push({k: "star", t: "★", it: target, big: true});
+      open.filter(i => i.to === q && !isReset(i) && i !== target).forEach(i => L.push({k: "end", t: "✓", it: i})); return L; }},
+    {k: "start", t: "▶", l: "تبدأ", f: q => open.filter(i => i.from === q && i.to !== q && i.status === "قادمة" && !isReset(i) && i !== target).map(i => ({k: "start", t: "▶", it: i}))},
+    {k: "out", t: "◆", l: "مخرجات اللجنة", f: q => outs.filter(o => o.q === q).map(o => ({k: "out", t: "◆", o}))}];
+  let last = cq; Q.forEach((q, i) => { if (i >= cq && lanes.some(L => L.f(q).length)) last = i; });
+  return {cq, open, target, reset, outs, lanes, last}; }
+function rmYears(){ const c = rmCtx(); const ys = []; Q.slice(c.cq, c.last + 1).forEach(q => { const y = q.split(" ")[2]; if (!ys.includes(y)) ys.push(y); }); return ys; }
+function rmYear(s, y){ const c = rmCtx(); const ys = rmYears(); const first = ys[0] === y, final = ys[ys.length - 1] === y;
+  const gi = c.target ? Q.indexOf(c.target.to) : -1;
+  const qs = Q.filter((q, i) => q.split(" ")[2] === y && i >= c.cq && (gi < 0 || i <= gi));
+  const cols = (first ? [{kind: "start", title: "نقطة الانطلاق", sub: "حسم المتأخرات"}] : []).concat(qs.map(q => { const i = Q.indexOf(q);
+    return {kind: i === c.cq ? "now" : (i === gi ? "goal" : (gi >= 0 && i > gi ? "after" : "")), q, title: shortQ(q).split(" ")[0] + " · " + y, sub: i === c.cq ? "الربع الحالي" : (i === gi ? "المستهدف النهائي" : (gi >= 0 && i > gi ? "بعد المستهدف" : q.split(" ").slice(0, 2).join(" ")))}; }));
+  const cnt = k => qs.reduce((a, q) => a + c.lanes.find(L => L.k === k).f(q).length, 0);
+  s.appendChild(head("خريطة الطريق " + y, first ? "نبدأ بحسم المتأخرات ثم محطات " + y : (final ? "المرحلة الأخيرة: الطريق إلى " + (c.target ? shortName(c.target.name) : "المستهدف") : "محطات عام " + y), ys.length > 1 ? "الجزء " + (ys.indexOf(y) + 1) + " من " + ys.length : ""));
+  const sum = el("div", "rm-yr-sum rise");
+  if (first && c.reset.length) sum.appendChild(el("span", null, "! " + c.reset.length + " تحتاج موعداً جديداً"));
+  [["end", "✓ تكتمل"], ["start", "▶ تبدأ"], ["out", "◆ مخرجات اللجنة"]].forEach(([k, l]) => { const n = cnt(k); if (n) sum.appendChild(el("span", null, l + ": " + n)); });
+  s.appendChild(sum);
+  const board = el("div", "glass rm-board rise"), tbl = el("div", "rm-tbl"); tbl.style.setProperty("--n", cols.length);
+  const put = (node, r, col, rs) => { node.style.gridRow = rs ? r + " / span " + rs : r; node.style.gridColumn = col; tbl.appendChild(node); return node; };
+  const item = e => { const r = el("div", "rm-it" + (e.big ? " big" : "")); r.tabIndex = 0;
+    r.append(el("span", "rm-mk mk-" + e.k, e.t), el("span", null, e.it ? "م" + e.it.n + " " + shortName(e.it.name) : e.o.output));
+    r.title = e.it ? (e.k === "late" ? (e.it.status === "متأخرة" ? "متأخرة" : "انتهت فترتها في " + e.it.to) : e.it.from + " ← " + e.it.to) : e.o.owner + " · " + e.o.due;
+    const op = () => { if (e.it) openItem(e.it); else { $("mTitle").textContent = "مخرج اللجنة " + e.o.n; const dl = el("dl"); [["المخرج", e.o.output], ["المرتبط", e.o.link], ["المسؤول", e.o.owner], ["الموعد", e.o.due]].forEach(([k, v]) => dl.append(el("dt", null, k), el("dd", null, v))); $("mBody").replaceChildren(dl); showModal(); } };
+    r.addEventListener("click", op); r.addEventListener("keydown", ev => { if (ev.key === "Enter") op(); }); return r; };
+  put(el("div", "rm-c rm-lab rm-hd"), 1, 1); const rl = el("div", "rm-c rm-lab", "الطريق"); rl.style.alignItems = "center"; put(rl, 2, 1);
+  cols.forEach((col, i) => { const hd = el("div", "rm-c rm-hd " + col.kind); hd.append(el("b", null, col.title), el("small", null, col.sub)); put(hd, 1, i + 2);
+    const lastCol = i === cols.length - 1;
+    const cls = ["rm-c", "rm-road", col.kind];
+    if (col.kind === "start") cls.push("first");
+    if (first && i === 1) cls.push("second"); else if (col.kind !== "start") cls.push("past-now");
+    if (col.kind === "after") cls.push("none");
+    if (col.kind === "goal" && !lastCol) cls.push("last");
+    if (lastCol && !final) cls.push("cont");
+    if (lastCol && final && col.kind !== "after") cls.push("last");
+    const rd = el("div", cls.join(" ")); const dot = el("span", "rm-dot", col.kind === "goal" ? "★" : ""); dot.setAttribute("aria-hidden", "true"); rd.appendChild(dot); put(rd, 2, i + 2); });
+  c.lanes.forEach((L, li) => { const lab = el("div", "rm-c rm-lab"); lab.append(el("span", "rm-mk mk-" + L.k, L.t), document.createTextNode(L.l)); put(lab, li + 3, 1);
+    cols.forEach((col, i) => { if (col.kind === "start") return; const cell = el("div", "rm-c " + col.kind); const evs = L.f(col.q);
+      if (!evs.length) cell.appendChild(el("div", "rm-none", "—")); evs.forEach(e => cell.appendChild(item(e))); put(cell, li + 3, i + 2); }); });
+  if (first && c.reset.length){ const st = el("div", "rm-c start"); st.appendChild(el("div", "rm-late-h", c.reset.length + " مبادرات تحتاج موعداً جديداً"));
+    c.reset.forEach(i => st.appendChild(item({k: "late", t: "!", it: i}))); put(st, 3, 2, c.lanes.length); }
+  board.appendChild(tbl); s.appendChild(board);
+  if (first){ const cond = c.outs.filter(o => !o.q); if (cond.length) s.appendChild(el("div", "rm-note rise", "على امتداد الطريق: " + cond.map(o => o.output.split("،")[0] + " (" + o.due + ")").join(" · "))); }
+  if (!final) s.appendChild(el("div", "rm-note rise", "◀ يتبع في خريطة " + ys[ys.indexOf(y) + 1]));
+}
+
 const SLIDES = [
   // أ. الغلاف
   s => { const c = el("div", "cover"); const d = el("span", "dear rise"); d.lang = "en"; d.append(el("b", null, "DEAR"), el("i", null, "VC")); c.append(d, el("h1", "rise", "متابعة المبادرات الاستراتيجية 2026 – 2028")); const m = el("div", "meta rise"); m.append(el("span", null, "اجتماع اللجنة الاستراتيجية"), el("span", null, DATA.meetingDate || nowQ), el("span", null, "الربع الحالي: " + nowQ)); c.appendChild(m); c.appendChild(el("small", "rise src-line", srcText())); const lg = el("span", "logo-chip rise"); const im = el("img", "logo"); im.src = document.querySelector("img.logo").src; im.alt = "قيمة المالية"; lg.appendChild(im); c.appendChild(lg); s.appendChild(c); },
@@ -450,44 +506,8 @@ const SLIDES = [
       const who = el("div", "who", o.owner); const due = el("div", "due"); due.appendChild(el("span", "due-pill", o.due));
       r.append(el("span", "n num", o.n), tx, who, due); w.appendChild(r); });
     s.appendChild(w); },
-  // خريطة الطريق: طريق واحد متصل من نقطة الانطلاق حتى المستهدف النهائي (تُحسب من البيانات)
-  s => { const cq = nowIdx < 0 ? 0 : nowIdx; const open = items.filter(i => i.status !== "تمت");
-    const target = items.find(i => i.n === DATA.roadmapTarget);
-    const reset = open.filter(i => i.status === "متأخرة" || Q.indexOf(i.to) < cq);
-    const isReset = i => reset.includes(i);
-    const outs = (DATA.meeting && DATA.meeting.outputs) || [];
-    const evs = q => { const L = [];
-      if (target && target.to === q && target.status !== "تمت") L.push({k: "star", t: "★", it: target, big: true});
-      open.filter(i => i.to === q && !isReset(i) && i !== target).forEach(i => L.push({k: "end", t: "✓", it: i}));
-      open.filter(i => i.from === q && i.to !== q && i.status === "قادمة" && !isReset(i) && i !== target).forEach(i => L.push({k: "start", t: "▶", it: i}));
-      outs.filter(o => o.q === q).forEach(o => L.push({k: "out", t: "◆", o}));
-      return L; };
-    let last = cq; Q.forEach((q, i) => { if (i >= cq && evs(q).length) last = i; });
-    const span = Q.slice(cq, last + 1);
-    const stations = [{kind: "start", title: "نقطة الانطلاق", sub: "حسم المتأخرات", node: "!", L: reset.map(i => ({k: "late", t: "!", it: i}))}]
-      .concat(span.map((q, ix) => ({kind: ix === 0 ? "now" : (ix === span.length - 1 && target && target.to === q ? "goal" : "q"), q, title: shortQ(q), sub: ix === 0 ? "الربع الحالي" : "", node: ix === span.length - 1 && target && target.to === q ? "★" : shortQ(q).split(" ")[0], L: evs(q)})));
-    const n = stations.length, cols = 2 * n;
-    s.appendChild(head("خريطة الطريق", "طريقنا إلى " + (target ? shortName(target.name) + " · " + target.to : "المستهدف"), n - 1 + " أرباع · " + items.filter(i => i.status !== "تمت").length + " مبادرة مفتوحة"));
-    const lg = el("div", "rm-legend rise");
-    [["!", "late", "تحتاج موعداً جديداً"], ["▶", "start", "بداية مبادرة"], ["✓", "end", "اكتمال مبادرة"], ["◆", "out", "مخرج اللجنة"], ["★", "star", "المستهدف النهائي"]].forEach(([t, k, l]) => { const x = el("span"); x.append(el("span", "rm-mk mk-" + k, t), document.createTextNode(l)); lg.appendChild(x); });
-    s.appendChild(lg);
-    const road = el("div", "road rise"); road.style.setProperty("--cols", cols); road.style.setProperty("--n", n);
-    road.appendChild(el("div", "rd-line"));
-    stations.forEach((st, i) => {
-      const w = el("div", "rd-st"); w.style.setProperty("--r", i + 1);
-      const nd = el("div", "rd-node " + st.kind, st.node); nd.style.gridColumn = (2 * i + 1) + " / span 2"; nd.setAttribute("aria-hidden", "true");
-      const c0 = Math.max(1, 2 * i), c1 = Math.min(cols + 1, 2 * i + 4);
-      const card = el("div", "glass rd-card " + (i % 2 === 0 ? "up " : "down ") + st.kind); card.style.gridColumn = c0 + " / " + c1;
-      const hd = el("div", "rd-h"); hd.append(el("b", null, st.title), el("small", null, st.sub || (st.q ? st.q.split(" ")[2] : ""))); card.appendChild(hd);
-      if (!st.L.length) card.appendChild(el("div", "rd-empty", "لا محطات في هذا الربع"));
-      st.L.forEach(e => { const r = el("div", "rd-ev" + (e.big ? " big" : "")); r.tabIndex = 0;
-        r.append(el("span", "rm-mk mk-" + e.k, e.t), el("span", null, e.it ? "م" + e.it.n + " " + shortName(e.it.name) : e.o.output));
-        r.title = e.it ? (e.k === "late" ? (e.it.status === "متأخرة" ? "متأخرة" : "انتهت فترتها في " + e.it.to) : e.it.from + " ← " + e.it.to) : e.o.owner + " · " + e.o.due;
-        const op = () => { if (e.it) openItem(e.it); else { $("mTitle").textContent = "مخرج اللجنة " + e.o.n; const dl = el("dl"); [["المخرج", e.o.output], ["المرتبط", e.o.link], ["المسؤول", e.o.owner], ["الموعد", e.o.due]].forEach(([k, v]) => dl.append(el("dt", null, k), el("dd", null, v))); $("mBody").replaceChildren(dl); showModal(); } };
-        r.addEventListener("click", op); r.addEventListener("keydown", ev => { if (ev.key === "Enter") op(); }); card.appendChild(r); });
-      w.append(nd, card); road.appendChild(w); });
-    s.appendChild(road);
-    const cond = outs.filter(o => !o.q); if (cond.length){ const x = el("div", "rm-legend rise"); x.appendChild(el("span", null, "على امتداد الطريق: " + cond.map(o => o.output.split("،")[0] + " (" + o.due + ")").join(" · "))); s.appendChild(x); } },
+  // خرائط الطريق: لوحة لكل عام، من اليمين إلى اليسار، والطريق يتصل من عام إلى الذي يليه (تُحسب من البيانات)
+  ...rmYears().map(y => s => rmYear(s, y)),
   // ب. الملخص التنفيذي
   s => { s.appendChild(head("الملخص التنفيذي", "أين نقف اليوم", DATA.asOf || "")); const g = el("div", "kpis");
     [["إجمالي المبادرات", items.length, ""], ["تمت", cnt["تمت"], "done"], ["جارية", cnt["جارية"], "run"], ["متأخرة", cnt["متأخرة"], "late"], ["قادمة", cnt["قادمة"], "next"], ["نسبة الإنجاز", Math.round(cnt["تمت"] / items.length * 100), "pct"]].forEach(([l, v, k], i) => {
